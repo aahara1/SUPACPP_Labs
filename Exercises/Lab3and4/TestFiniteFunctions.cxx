@@ -59,9 +59,13 @@ double q3     = sorted[3 * N / 4];    // 75th percentile
 double xO    = median;
 double gamma = (q3 - q1) / 2.0;
 
+
+
 Cauchy c(xmin,xmax,"CauchyFunction", gamma, xO);
-// c.plotFunction();
-// c.plotData(dataValues,50);
+std::vector<double> sampleData = c.Sample(1000);
+c.plotFunction();
+c.plotData(dataValues,50);
+c.plotData(sampleData,50, false);
 
 
 
@@ -72,22 +76,5 @@ CrystalBall b(xmin,xmax,"CrystalBallFunction",5,2,sigma,xbar);
 // b.plotFunction();
 // b.plotData(dataValues,50);
 
-std::random_device rd;
-std::mt19937 mtEngine{rd()};
-std::uniform_real_distribution<double> uniformPDF{xmin,xmax};
-std::uniform_real_distribution<double> TPDF{0,1};
-std::normal_distribution<double> gaussian(rand_x,3)
-
-
-double rand_x = uniformPDF(mtEngine);
-double T = TPDF(mtEngine);
-double rand_y = gaussian(mtEngine);
-
-
-double A = std::min(c.callFunction(rand_y)/c.callFunction(rand_x),1);
-
-if (T<A){
-    x 
-}
 
 }

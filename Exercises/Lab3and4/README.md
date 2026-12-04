@@ -1,0 +1,1 @@
+to run, simply need to make then ./TestFiniteFunctions. Currently the Crystal ball and gaussian plotting is commented out as Cauchy was the one I found was correct for the data.

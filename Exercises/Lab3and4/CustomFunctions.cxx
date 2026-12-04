@@ -6,6 +6,8 @@
 #include "CustomFunctions.h"
 #include <cmath> 
 #include "gnuplot-iostream.h" //Needed to produce plots (not part of the course) 
+#include <random>
+#include <algorithm>
 
 
 Normal::Normal(double range_min, double range_max, std::string outfile, double mu, double sigma)
@@ -22,6 +24,42 @@ double Normal::callFunction(double x) { return this->normal(x); }
 
 
 
+std::vector<double> Normal::Sample(int Nsamples){
+    std::random_device rd;
+    std::mt19937 mtEngine{rd()};
+    std::uniform_real_distribution<double> uniformPDF{rangeMin(), rangeMax()};
+    std::uniform_real_distribution<double> TPDF{0,1};
+
+    std::vector<double> samples;
+    double rand_x = uniformPDF(mtEngine);
+
+    for (int i = 0; i <Nsamples; i++){
+        std::normal_distribution<double> proposal(rand_x,3);
+        double rand_y = proposal(mtEngine);
+
+        double A = 0.0;
+        if (rand_y >= rangeMin() && rand_y <= rangeMax()){
+            A = std::min(callFunction(rand_y)/callFunction(rand_x),1.0);
+        }
+
+
+
+        double T = TPDF(mtEngine);
+        if (T<A){
+            rand_x = rand_y; 
+        }
+
+        samples.push_back(rand_x);
+
+    }
+    return samples;
+
+
+}
+
+
+
+
 Cauchy::Cauchy(double range_min, double range_max, std::string outfile, double gamma, double xO): FiniteFunction(range_min,range_max,outfile), m_gamma(gamma), m_xO(xO){}
 
 double Cauchy::cauchy(double x){
@@ -32,6 +70,40 @@ double Cauchy::cauchy(double x){
 }
 
 double Cauchy::callFunction(double x) {return this ->cauchy(x);}
+
+
+std::vector<double> Cauchy::Sample(int Nsamples){
+    std::random_device rd;
+    std::mt19937 mtEngine{rd()};
+    std::uniform_real_distribution<double> uniformPDF{rangeMin(), rangeMax()};
+    std::uniform_real_distribution<double> TPDF{0,1};
+
+    std::vector<double> samples;
+    double rand_x = uniformPDF(mtEngine);
+
+    for (int i = 0; i <Nsamples; i++){
+        std::normal_distribution<double> proposal(rand_x,3);
+        double rand_y = proposal(mtEngine);
+
+        double A = 0.0;
+        if (rand_y >= rangeMin() && rand_y <= rangeMax()){
+            A = std::min(callFunction(rand_y)/callFunction(rand_x),1.0);
+        }
+
+
+
+        double T = TPDF(mtEngine);
+        if (T<A){
+            rand_x = rand_y; 
+        }
+
+        samples.push_back(rand_x);
+
+    }
+    return samples;
+
+
+}
 
 
 CrystalBall::CrystalBall(double range_min, double range_max, std::string outfile, double n, double alpha, double sigma, double xbar):FiniteFunction(range_min,range_max,outfile),m_n(n),m_alpha(alpha),m_sigma(sigma),m_xbar(xbar){}
@@ -53,4 +125,41 @@ double CrystalBall::crystalball(double x){
     }
 }
 
+
+
+
 double CrystalBall::callFunction(double x) {return this->crystalball(x);}
+
+
+std::vector<double> CrystalBall::Sample(int Nsamples){
+    std::random_device rd;
+    std::mt19937 mtEngine{rd()};
+    std::uniform_real_distribution<double> uniformPDF{rangeMin(), rangeMax()};
+    std::uniform_real_distribution<double> TPDF{0,1};
+
+    std::vector<double> samples;
+    double rand_x = uniformPDF(mtEngine);
+
+    for (int i = 0; i <Nsamples; i++){
+        std::normal_distribution<double> proposal(rand_x,3);
+        double rand_y = proposal(mtEngine);
+
+        double A = 0.0;
+        if (rand_y >= rangeMin() && rand_y <= rangeMax()){
+            A = std::min(callFunction(rand_y)/callFunction(rand_x),1.0);
+        }
+
+
+
+        double T = TPDF(mtEngine);
+        if (T<A){
+            rand_x = rand_y; 
+        }
+
+        samples.push_back(rand_x);
+
+    }
+    return samples;
+
+
+}
